@@ -57,13 +57,11 @@ class SetUpWifiFragment : Fragment(R.layout.fragment_setup_wifi) {
             .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
             .build()
 
-        gatewayIp = getGatewayIpAddress()
-        Log.d("GatewayIP", "Gateway: $gatewayIp")  // Should show 192.168.X.X
-
         connectivityManager.requestNetwork(request, object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
                 connectivityManager.bindProcessToNetwork(network)
-                Log.d("NETWORK", "Bound to Wi-Fi network.")
+                gatewayIp = getGatewayIpAddress()
+                Log.d("GatewayIP", "Gateway: $gatewayIp")
 
                 requireActivity().runOnUiThread {
                     fetchWifiList(gatewayIp)
